@@ -14,9 +14,10 @@ const Footer = () => {
 
                 {/* Main CTA / Title */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    viewport={{ once: true, amount: 0.2 }}
                     className="text-center mb-12"
                 >
                     <h2 className="text-3xl md:text-5xl font-bold mb-6 bg-gradient-to-b from-white to-zinc-600 bg-clip-text text-transparent">

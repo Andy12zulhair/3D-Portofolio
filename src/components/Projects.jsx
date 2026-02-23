@@ -61,10 +61,10 @@ const Projects = () => {
 
                 {/* PROJECTS SECTION */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    viewport={{ once: true, margin: "-100px" }}
+                    viewport={{ once: true, amount: 0.1 }}
                     className="mb-32"
                 >
                     <h2 className="text-5xl font-bold mb-16 text-center">
@@ -76,20 +76,18 @@ const Projects = () => {
                             <motion.div
                                 key={idx}
                                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                                transition={{ duration: 0.4, delay: idx * 0.1, ease: "easeOut" }}
-                                whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.1 } }}
-                                className="group relative bg-zinc-900/50 border border-white/5 rounded-3xl overflow-hidden hover:border-blue-500/30 shadow-lg hover:shadow-blue-900/20"
+                                whileInView={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.4, delay: idx * 0.1, ease: "easeOut" } }}
+                                whileHover={{ scale: 1.02, transition: { duration: 0.1, delay: 0 } }}
+                                className="group relative bg-zinc-900/50 border border-white/5 rounded-3xl overflow-hidden hover:border-blue-500/30"
                             >
                                 {/* Image Container */}
                                 <div className="h-[250px] overflow-hidden relative">
                                     <img
                                         src={project.image}
                                         alt={project.title}
-                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                     />
-                                    {/* Overlay */}
-                                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
                                         <motion.button
                                             whileHover={{ scale: 1.1 }}
                                             whileTap={{ scale: 0.9 }}
@@ -102,16 +100,13 @@ const Projects = () => {
 
                                 {/* Content */}
                                 <div className="p-6 relative">
-                                    <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                        <div className="w-2 h-2 bg-blue-500 rounded-full animate-ping" />
-                                    </div>
-                                    <h3 className="text-2xl font-bold mb-3 group-hover:text-blue-400 transition-colors duration-300">{project.title}</h3>
+                                    <h3 className="text-2xl font-bold mb-3 group-hover:text-blue-400 transition-colors duration-200">{project.title}</h3>
                                     <p className="text-zinc-400 mb-6 line-clamp-2">
                                         {project.description}
                                     </p>
                                     <div className="flex flex-wrap gap-2">
                                         {project.tech.map((t, i) => (
-                                            <span key={i} className="text-xs font-medium px-3 py-1 bg-white/5 rounded-full border border-white/5 text-zinc-300 group-hover:border-blue-500/30 group-hover:text-blue-200 transition-colors duration-300">
+                                            <span key={i} className="text-xs font-medium px-3 py-1 bg-white/5 rounded-full border border-white/5 text-zinc-300 group-hover:border-blue-500/30 group-hover:text-blue-200 transition-colors duration-200">
                                                 {t}
                                             </span>
                                         ))}
@@ -124,10 +119,10 @@ const Projects = () => {
 
                 {/* CERTIFICATES SECTION */}
                 <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.8 }}
-                    viewport={{ once: true }}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    viewport={{ once: true, amount: 0.2 }}
                     className="overflow-hidden"
                 >
                     <h2 className="text-4xl font-bold mb-12 text-center">

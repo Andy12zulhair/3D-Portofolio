@@ -5,7 +5,7 @@ import * as THREE from 'three';
 const Fireflies = ({ count = 80 }) => {
     const mesh = useRef();
 
-    // Generate random initial positions
+
     const positions = useMemo(() => {
         const pos = new Float32Array(count * 3);
 

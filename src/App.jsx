@@ -16,12 +16,12 @@ const App = () => {
 
     useEffect(() => {
         const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            duration: 0.8, // Reduced duration for faster response
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Keep smooth but faster overall
             direction: 'vertical',
             gestureDirection: 'vertical',
             smooth: true,
-            mouseMultiplier: 1,
+            mouseMultiplier: 1.2, // Slightly more responsive to wheel
             smoothTouch: false,
             touchMultiplier: 2,
         });
